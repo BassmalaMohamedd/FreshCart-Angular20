@@ -1,0 +1,31 @@
+import { Routes } from '@angular/router';
+import { RegisterComponent } from './features/auth/register/register.component';
+import { LoginComponent } from './features/auth/login/login.component';
+import { HomeComponent } from './features/products/home/home.component';
+import { CartComponent } from './features/products/cart/cart.component';
+import { BrandsComponent } from './features/products/brands/brands.component';
+import { CategoriesComponent } from './features/products/categories/categories.component';
+import { NotFoundComponent } from './features/products/not-found/not-found.component';
+import { DetailsComponent } from './features/products/details/details.component';
+import { WishlistComponent } from './features/wishlist/wishlist.component';
+import { authGuard } from './core/guard/auth.guard';
+import { ProductsSharedComponent } from './shared/components/products-shared/products-shared.component';
+
+export const routes: Routes = [
+
+{path:"" , redirectTo:"register", pathMatch:"full"},
+{path:"register", component:RegisterComponent , title:"Register"},
+{path:"login", component:LoginComponent , title:"Login"},
+{path:"home", component:HomeComponent , title:"Home", canActivate:[authGuard]},
+{path:"products", component:ProductsSharedComponent , title:"Product", canActivate:[authGuard]},
+{path:"details/:id", component:DetailsComponent , title:"Product-Details", canActivate:[authGuard]},
+{path:"cart", component:CartComponent , title:"Cart", canActivate:[authGuard]},
+{path:"brands", component:BrandsComponent , title:"Brands", canActivate:[authGuard]},
+{path:"categories", component:CategoriesComponent , title:"Categories", canActivate:[authGuard]},
+{path:"wishlist", component:WishlistComponent , title:"Wishlist", canActivate:[authGuard]},
+{path:"**", component:NotFoundComponent , title:"Not-Found"},
+
+
+
+
+];

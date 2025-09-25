@@ -1,0 +1,57 @@
+
+
+
+nav{display:flex;align-items:center;min-height:64px;padding-inline:12px}
+
+nav > *:first-child{margin-left:0}
+
+nav > *:not(:first-child):not(:last-child){margin-inline:20px}
+
+nav > *:last-child{margin-left:auto;display:flex;align-items:center;gap:18px;padding-inline-end:14px}
+
+.auth-right{margin-left:auto;display:flex;align-items:center;gap:16px;padding-inline-end:14px}
+.auth-link{text-decoration:none}
+.auth-link:hover{text-decoration:none}
+
+.social, .social-icons{display:flex;align-items:center;gap:12px}
+
+@media (max-width:768px){
+  nav{padding-inline:10px}
+  nav > *:not(:first-child):not(:last-child){margin-inline:12px}
+  nav > *:last-child{gap:14px;padding-inline-end:10px}
+  .auth-right{gap:12px;padding-inline-end:10px}
+}
+
+
+
+nav, nav > .container, nav > .wrap, nav > .row{display:flex;align-items:center;min-height:64px;padding-inline:12px}
+
+
+:where(nav, nav > .container, nav > .wrap, nav > .row) > :first-child{margin-left:0}
+
+
+:where(nav, nav > .container, nav > .wrap, nav > .row) > :not(:first-child):not(:last-child){margin-inline:20px}
+
+
+:where(nav, nav > .container, nav > .wrap, nav > .row) > :last-child{
+  margin-left:auto; display:flex; align-items:center; gap:20px; padding-inline-end:16px;
+}
+
+
+.right, .end, .actions, .end-actions{display:flex; align-items:center; gap:20px; padding-inline-end:16px; margin-left:auto}
+
+
+.auth-right{margin-left:auto; display:flex; align-items:center; gap:18px; padding-inline-end:16px}
+.auth-link{text-decoration:none}
+.auth-link:hover{text-decoration:none}
+
+
+.social, .social-icons{display:flex; align-items:center; gap:14px}
+
+
+@media (max-width:768px){
+  :where(nav, nav > .container, nav > .wrap, nav > .row){padding-inline:10px}
+  :where(nav, nav > .container, nav > .wrap, nav > .row) > :not(:first-child):not(:last-child){margin-inline:12px}
+  :where(nav, nav > .container, nav > .wrap, nav > .row) > :last-child{gap:14px; padding-inline-end:12px}
+  .auth-right{gap:12px; padding-inline-end:12px}
+}

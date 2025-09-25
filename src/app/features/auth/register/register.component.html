@@ -1,0 +1,71 @@
+<section class="min-h-screen flex items-start justify-center pt-16 bg-white ">
+  <div class="w-full max-w-xl">
+    <div class="bg-white shadow-xl rounded-2xl p-10 mt-0">
+      <div class="text-center mb-6">
+        <h1 class="text-2xl font-semibold text-CustGreen">Create your account</h1>
+        <p class="text-gray-500 text-sm mt-1">It only takes a minute</p>
+      </div>
+
+      @if(errorMessage().length > 0){
+        <div class="p-3 mb-4 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
+          <span class="font-medium">{{ errorMessage() }}</span>
+        </div>
+      }
+
+      <form [formGroup]="registerForm" (ngSubmit)="registerSubmit()" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Full name</label>
+          <input formControlName="name" type="text" class="w-full rounded-xl border border-gray-300 focus:ring-2 focus:ring-CustGreen focus:border-CustGreen p-3 outline-none" placeholder="Your name" />
+          @if(registerForm.get('name')?.touched && registerForm.get('name')?.invalid){
+            <p class="text-xs mt-1 text-red-600">Name must be at least 3 characters.</p>
+          }
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+          <input formControlName="email" type="email" class="w-full rounded-xl border border-gray-300 focus:ring-2 focus:ring-CustGreen focus:border-CustGreen p-3 outline-none" placeholder="you@example.com" />
+          @if(registerForm.get('email')?.touched && registerForm.get('email')?.invalid){
+            <p class="text-xs mt-1 text-red-600">Please enter a valid email.</p>
+          }
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+          <input formControlName="password" type="password" class="w-full rounded-xl border border-gray-300 focus:ring-2 focus:ring-CustGreen focus:border-CustGreen p-3 outline-none" placeholder="••••••••" />
+          @if(registerForm.get('password')?.touched && registerForm.get('password')?.invalid){
+            <p class="text-xs mt-1 text-red-600">Password must meet requirements.</p>
+          }
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Confirm password</label>
+          <input formControlName="rePassword" type="password" class="w-full rounded-xl border border-gray-300 focus:ring-2 focus:ring-CustGreen focus:border-CustGreen p-3 outline-none" placeholder="••••••••" />
+          @if(registerForm.get('rePassword')?.touched && registerForm.get('rePassword')?.invalid){
+            <p class="text-xs mt-1 text-red-600">Passwords must match.</p>
+          }
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+          <input formControlName="phone" type="tel" class="w-full rounded-xl border border-gray-300 focus:ring-2 focus:ring-CustGreen focus:border-CustGreen p-3 outline-none" placeholder="+20 1X XXX XXXX" />
+          @if(registerForm.get('phone')?.touched && registerForm.get('phone')?.invalid){
+            <p class="text-xs mt-1 text-red-600">Please enter a valid phone number.</p>
+          }
+        </div>
+
+        <div class="md:col-span-2">
+          <button type="submit" [disabled]="!registerForm.valid || isLoading()" class="w-full rounded-xl bg-CustGreen text-white py-3 font-semibold disabled:opacity-60">
+            Create account
+            @if(isLoading()){ <i class="fa-solid fa-spinner fa-spin ml-2"></i> }
+          </button>
+        </div>
+
+        <div class="md:col-span-2 text-center">
+          <p class="text-sm text-gray-500">Already have an account?
+            <a routerLink="/login" class="text-CustGreen font-medium hover:underline">Sign in</a>
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

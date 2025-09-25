@@ -1,0 +1,15 @@
+<h1 class="text-center text-3xl  p-2 pb-8 font-semibold">All Brands</h1>
+<div class="container mx-auto p-2 ">
+  <div class="grid gap-3 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 mx-20 ">
+    <div
+      class=" transition-[transform,border-color,box-shadow] duration-600 ease-out block border  border-gray-300 hover:scale-[1.02] rounded p-2 hover:border-CustGreen hover:shadow-md hover:ring-2 hover:ring-CustGreen/40"
+      *ngFor="let b of brandList()">
+      <div class="aspect-[4/3] overflow-hidden">
+        <img [src]="b.image" [alt]="b.name" class="w-full h-full object-cover  transform-gpu
+             group-hover:scale-[1.06]">
+      </div>
+      <div class="mx-4  py-2  text-xl font-semibold tracking-tight text-gray-600 text-center">{{ b.name }}</div>
+    </div>
+  </div>
+</div>
+

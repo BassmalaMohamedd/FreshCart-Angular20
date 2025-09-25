@@ -1,0 +1,15 @@
+
+
+<div class="fixed inset-0 bg-black/5 backdrop-blur-sm flex items-center justify-center z-50 "
+     *ngIf="loader.isLoading()" id="global-spinner-overlay">
+  <div class="flex flex-col items-center gap-3 bg-white px-6 py-5 rounded-2xl shadow-xl">
+    <i class="fa-solid fa-spinner fa-spin text-3xl"></i>
+    <span class="text-sm text-gray-600">Loading…</span>
+  </div>
+</div>
+
+<app-navbar></app-navbar>
+<main class="pt-16">
+  <router-outlet></router-outlet>
+</main>
+<app-footer></app-footer>
